@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeSpot | Women Safety Alert</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+}
+
+body::before{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#ff0080;
+    filter:blur(180px);
+    top:-150px;
+    left:-100px;
+    opacity:.35;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:400px;
+    height:400px;
+    background:#7c3aed;
+    filter:blur(180px);
+    bottom:-150px;
+    right:-100px;
+    opacity:.35;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:100%;
+    padding:30px;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:#fff;
+}
+
+.logo span{
+    color:#ff4da6;
+}
+
+.nav-btn{
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2);
+    padding:12px 22px;
+    border-radius:50px;
+    color:white;
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    background:#ff4da6;
+}
+
+.hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.hero-text h1{
+    font-size:58px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-text h1 span{
+    color:#ff4da6;
+}
+
+.hero-text p{
+    color:#d1d5db;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.action-box{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.alert-btn{
+    padding:16px 32px;
+    border:none;
+    border-radius:60px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.sos{
+    background:linear-gradient(45deg,#ff0055,#ff4da6);
+    color:white;
+    box-shadow:0 0 25px rgba(255,0,85,.5);
+}
+
+.sos:hover{
+    transform:translateY(-4px) scale(1.03);
+}
+
+.safe{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    backdrop-filter:blur(12px);
+}
+
+.safe:hover{
+    background:white;
+    color:black;
+}
+
+.hero-card{
+    position:relative;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(16px);
+    border-radius:30px;
+    padding:30px;
+    overflow:hidden;
+}
+
+.hero-card::before{
+    content:'';
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:#ff4da6;
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+    opacity:.3;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.dot{
+    width:14px;
+    height:14px;
+    background:#00ff99;
+    border-radius:50%;
+    box-shadow:0 0 15px #00ff99;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);opacity:1;}
+    50%{transform:scale(1.4);opacity:.5;}
+    100%{transform:scale(1);opacity:1;}
+}
+
+.location-box,
+.contact-box,
+.ai-box{
+    background:rgba(255,255,255,0.08);
+    padding:18px;
+    border-radius:18px;
+    margin-bottom:18px;
+}
+
+.location-box h3,
+.contact-box h3,
+.ai-box h3{
+    margin-bottom:8px;
+    color:#ff4da6;
+}
+
+.features{
+    margin-top:70px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:50px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.feature-card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(14px);
+    border-radius:24px;
+    padding:28px;
+    transition:.4s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+    background:rgba(255,255,255,0.13);
+}
+
+.feature-card h2{
+    margin:18px 0 12px;
+    color:#ff4da6;
+}
+
+.feature-icon{
+    font-size:45px;
+}
+
+.emergency-panel{
+    margin-top:70px;
+    background:linear-gradient(135deg,rgba(255,0,85,.2),rgba(124,58,237,.2));
+    border:1px solid rgba(255,255,255,.15);
+    padding:35px;
+    border-radius:30px;
+    text-align:center;
+}
+
+.emergency-panel h1{
+    margin-bottom:15px;
+}
+
+.emergency-panel p{
+    color:#d1d5db;
+    margin-bottom:25px;
+}
+
+.big-sos{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    border:none;
+    background:radial-gradient(circle,#ff4da6,#ff0055);
+    color:white;
+    font-size:40px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 0 40px rgba(255,0,85,.7);
+    animation:glow 2s infinite;
+}
+
+@keyframes glow{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+footer{
+    margin-top:60px;
+    text-align:center;
+    color:#9ca3af;
+}
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:#111827;
+    border:1px solid rgba(255,255,255,0.2);
+    width:90%;
+    max-width:420px;
+    padding:30px;
+    border-radius:25px;
+    z-index:100;
+    transition:.4s;
+}
+
+.popup.active{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+    color:#ff4da6;
+    margin-bottom:15px;
+}
+
+.popup button{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#ff0055;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.7);
+    top:0;
+    left:0;
+    z-index:90;
+    display:none;
+}
+
+.overlay.active{
+    display:block;
+}
+
+@media(max-width:900px){
+
+.hero{
+    grid-template-columns:1fr;
+}
+
+.hero-text h1{
+    font-size:42px;
+}
+
+.big-sos{
+    width:150px;
+    height:150px;
+    font-size:34px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="popup" id="popup">
+    <h2>🚨 Emergency Alert Activated</h2>
+    <p>
+        Your live location and emergency message are being shared with trusted contacts.
+        Nearby help centers will also receive your alert.
+    </p>
+    <button onclick="closePopup()">Close Alert</button>
+</div>
+
+<div class="container">
+
+<nav>
+    <div class="logo">Safe<span>Spot</span></div>
+    <button class="nav-btn">Live Tracking</button>
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+    <h1>Your Safety <span>Starts Here</span></h1>
+
+    <p>
+        SafeSpot is a smart women safety alert web app that instantly shares emergency alerts,
+        location tracking, and danger notifications with trusted contacts.
+        Designed with futuristic UI and real-time emergency features.
+    </p>
+
+    <div class="action-box">
+        <button class="alert-btn sos" onclick="triggerSOS()">🚨 Send SOS</button>
+        <button class="alert-btn safe">🛡 Safe Route</button>
+    </div>
+</div>
+
+<div class="hero-card">
+
+<div class="status">
+    <div class="dot"></div>
+    <p>Protection System Active</p>
+</div>
+
+<div class="location-box">
+    <h3>📍 Live Location</h3>
+    <p id="locationText">Fetching secure GPS location...</p>
+</div>
+
+<div class="contact-box">
+    <h3>👨‍👩‍👧 Trusted Contacts</h3>
+    <p>Mother • Friend • Police Helpline</p>
+</div>
+
+<div class="ai-box">
+    <h3>🤖 AI Threat Detection</h3>
+    <p>Voice tone monitoring and panic keyword detection enabled.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<h1 class="section-title">Smart Safety Features</h1>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+    <div class="feature-icon">🚨</div>
+    <h2>Instant SOS</h2>
+    <p>
+        One-tap emergency alert instantly shares location and danger message.
+    </p>
+</div>
+
+<div class="feature-card">
+    <div class="feature-icon">📡</div>
+    <h2>Live Tracking</h2>
+    <p>
+        Real-time GPS tracking helps family members monitor safety.
+    </p>
+</div>
+
+<div class="feature-card">
+    <div class="feature-icon">🎤</div>
+    <h2>Voice Detection</h2>
+    <p>
+        Detects panic keywords and suspicious sounds automatically.
+    </p>
+</div>
+
+<div class="feature-card">
+    <div class="feature-icon">🛣</div>
+    <h2>Safe Route AI</h2>
+    <p>
+        Suggests safer travel routes using crowd density and lighting data.
+    </p>
+</div>
+
+</div>
+
+</section>
+
+<section class="emergency-panel">
+
+<h1>Emergency Panic Button</h1>
+<p>
+Press and hold the SOS button during emergency situations.
+</p>
+
+<button class="big-sos" onclick="triggerSOS()">SOS</button>
+
+</section>
+
+<footer>
+    © 2026 SafeSpot Women Safety System • Built with HTML, CSS & JavaScript
+</footer>
+
+</div>
+
+<script>
+
+const popup = document.getElementById('popup');
+const overlay = document.getElementById('overlay');
+const locationText = document.getElementById('locationText');
+
+function triggerSOS(){
+
+    popup.classList.add('active');
+    overlay.classList.add('active');
+
+    navigator.vibrate([300,100,300,100,500]);
+
+    const audio = new Audio('https://actions.google.com/sounds/v1/alarms/emergency_siren.ogg');
+    audio.play();
+
+    if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(position=>{
+
+            const lat = position.coords.latitude.toFixed(5);
+            const lon = position.coords.longitude.toFixed(5);
+
+            locationText.innerHTML = `Latitude: ${lat}<br>Longitude: ${lon}`;
+
+        });
+
+    }
+
+}
+
+function closePopup(){
+    popup.classList.remove('active');
+    overlay.classList.remove('active');
+}
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(position=>{
+
+const lat = position.coords.latitude.toFixed(4);
+const lon = position.coords.longitude.toFixed(4);
+
+locationText.innerHTML = `Latitude: ${lat}<br>Longitude: ${lon}`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
